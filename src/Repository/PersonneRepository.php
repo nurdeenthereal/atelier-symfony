@@ -40,4 +40,16 @@ class PersonneRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+   /**
+     * @return Personne[]
+     */
+    public function findAvecMachines(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->leftJoin('p.machines', 'm')->addSelect('m')
+            ->orderBy('p.nom', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

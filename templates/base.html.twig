@@ -1,24 +1,37 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
-        {% block javascripts %}
-        {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Atelier Solidaire{% endblock %}</title>
+    <style>
+        body { font-family: Segoe UI, Arial, sans-serif; background: #fafafa; color: #222; max-width: 700px; margin: 0 auto; padding: 1rem; }
+        header { border-bottom: 1px solid #ccd; margin-bottom: 1.5rem; padding-bottom: .5rem; }
+        nav a { margin-right: .8rem; }
+        a { color: #0b6e7f; }
+        h1, h2 { color: #16324f; }
+        .erreur { color: #b33; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong><a href="/interventions">Atelier Solidaire</a></strong>
+        {% if app.user %}
+            Connecté : {{ app.user.userIdentifier }}
+            <a href="/deconnexion">Se déconnecter</a>
+        {% else %}
+            <a href="/connexion">Se connecter</a>
         {% endif %}
-    </head>
-    <body>
+        <nav>
+            <a href="/interventions">Interventions</a>
+            <a href="/machines">Machines</a>
+            <a href="/personnes">Personnes</a>
+            <a href="/pieces">Pièces</a>
+            <a href="/atelier">Atelier</a>
+        </nav>
+    </header>
+
+    <main>
         {% block body %}{% endblock %}
-    </body>
+    </main>
+</body>
 </html>
