@@ -40,4 +40,25 @@ class InterventionRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+        /**
+     * Interventions non closes (avec leur machine), filtrées par la description si $mot n'est pas vide.
+     *
+     * @return Intervention[]
+     */
+    public function chercherOuvertes(string $mot = ''): array
+    {
+        $qb = $this->createQueryBuilder('i')
+            ->leftJoin('i.machine', 'm')->addSelect('m')
+            ->andWhere('i.statut != :clos')
+            ->setParameter('clos', 'clos')
+            ->orderBy('i.id', 'ASC');
+
+        if ($mot !== '') {
+            $qb->andWhere('LOWER(i.description) LIKE :mot')
+                ->setParameter('mot', '%' . mb_strtolower($mot) . '%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 }
