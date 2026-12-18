@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Atelier{% endblock %}
+
+{% block body %}
+    <h1>L'atelier</h1>
+
+    <p>Bonjour {{ app.user.userIdentifier }}.</p>
+
+    <ul>
+        <li>Interventions ouvertes : {{ interventionsOuvertes }}</li>
+        <li>Pièces jamais utilisées : {{ piecesJamaisUtilisees }}</li>
+    </ul>
+{% endblock %}
