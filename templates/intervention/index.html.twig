@@ -1,24 +1,25 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Intervention {{ intervention.id }}{% endblock %}
+{% block title %}Interventions{% endblock %}
 
 {% block body %}
-    <h1>Intervention {{ intervention.id }}</h1>
+    <h1>Interventions ouvertes</h1>
 
-    <p>
-        Machine
-        <a href="{{ path('machines_show', {id: intervention.machine.id}) }}">{{ intervention.machine.serie }}</a>
-        : {{ intervention.description }}, déposée le {{ intervention.dateDepot|date('d/m/Y') }}
-    </p>
+    <form method="get" action="{{ path('interventions_index') }}">
+        <label>Rechercher une panne
+            <input type="text" name="q" value="{{ mot }}">
+        </label>
+        <p><button type="submit">Rechercher</button></p>
+    </form>
 
-    <p>Statut : {{ intervention.statut }}</p>
-
-    <p>
-        Pièces :
-        {% for piece in intervention.pieces %}
-            {{ piece.nom }}{% if not loop.last %}, {% endif %}
+    <ul>
+        {% for intervention in interventions %}
+            <li>
+                <a href="{{ path('interventions_show', {id: intervention.id}) }}">{{ intervention.machine.serie }}</a>
+                : {{ intervention.description }} ({{ intervention.statut }})
+            </li>
         {% else %}
-            aucune
+            <li>Aucune intervention ouverte.</li>
         {% endfor %}
-    </p>
+    </ul>
 {% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Intervention {{ intervention.id }}{% endblock %}
+
+{% block body %}
+    <h1>Intervention {{ intervention.id }}</h1>
+
+    <p>
+        Machine
+        <a href="{{ path('machines_show', {id: intervention.machine.id}) }}">{{ intervention.machine.serie }}</a>
+        : {{ intervention.description }}, déposée le {{ intervention.dateDepot|date('d/m/Y') }}
+    </p>
+
+    <p>Statut : {{ intervention.statut }}</p>
+
+    <p>
+        Pièces :
+        {% for piece in intervention.pieces %}
+            {{ piece.nom }}{% if not loop.last %}, {% endif %}
+        {% else %}
+            aucune
+        {% endfor %}
+    </p>
+{% endblock %}
