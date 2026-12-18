@@ -40,4 +40,13 @@ class PieceRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+    public function compterJamaisUtilisees(): int
+        {
+            return (int) $this->createQueryBuilder('p')
+                ->select('COUNT(p.id)')
+                ->andWhere('p.interventions IS EMPTY')
+                ->getQuery()
+                ->getSingleScalarResult();
+        }
 }

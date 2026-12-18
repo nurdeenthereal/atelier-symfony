@@ -61,4 +61,13 @@ class InterventionRepository extends ServiceEntityRepository
 
         return $qb->getQuery()->getResult();
     }
+        public function compterOuvertes(): int
+    {
+        return (int) $this->createQueryBuilder('i')
+            ->select('COUNT(i.id)')
+            ->andWhere('i.statut != :clos')
+            ->setParameter('clos', 'clos')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }
