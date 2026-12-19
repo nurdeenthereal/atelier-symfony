@@ -13,20 +13,20 @@
     </style>
 </head>
 <body>
-    <header>
-        <strong><a href="/interventions">Atelier Solidaire</a></strong>
+        <header>
+        <strong><a href="{{ path('interventions_index') }}">Atelier Solidaire</a></strong>
         {% if app.user %}
             Connecté : {{ app.user.userIdentifier }}
-            <a href="/deconnexion">Se déconnecter</a>
+            <a href="{{ path('app_logout') }}">Se déconnecter</a>
         {% else %}
-            <a href="/connexion">Se connecter</a>
+            <a href="{{ path('app_login') }}">Se connecter</a>
         {% endif %}
         <nav>
-            <a href="/interventions">Interventions</a>
-            <a href="/machines">Machines</a>
-            <a href="/personnes">Personnes</a>
-            <a href="/pieces">Pièces</a>
-            <a href="/atelier">Atelier</a>
+            <a href="{{ path('interventions_index') }}">Interventions</a>
+            <a href="{{ path('machines_index') }}">Machines</a>
+            <a href="{{ path('personnes_index') }}">Personnes</a>
+            <a href="{{ path('pieces_index') }}">Pièces</a>
+            <a href="{{ path('atelier') }}">Atelier</a>
         </nav>
     </header>
 

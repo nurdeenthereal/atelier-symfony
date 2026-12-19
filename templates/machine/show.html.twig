@@ -7,14 +7,14 @@
 
     <p>
         {{ machine.marque }}, confiée par
-        <a href="/personnes/{{ machine.personne.id }}">{{ machine.personne.nom }}</a>.
+        <a href="{{ path('personnes_show', {id: machine.personne.id}) }}">{{ machine.personne.nom }}</a>.
     </p>
 
     <h2>Interventions</h2>
     <ul>
         {% for intervention in machine.interventions %}
             <li>
-                <a href="/interventions/{{ intervention.id }}">{{ intervention.description }}</a>
+                <a href="{{ path('interventions_show', {id: intervention.id}) }}">{{ intervention.description }}</a>
                 ({{ intervention.statut }}), déposée le {{ intervention.dateDepot|date('d/m/Y') }}
             </li>
         {% else %}
