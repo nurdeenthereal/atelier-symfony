@@ -2,6 +2,10 @@
 
 namespace App\Controller;
 
+
+use App\Service\ClotureIntervention;
+use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Entity\Intervention;
 use App\Repository\InterventionRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -34,5 +38,15 @@ class InterventionController extends AbstractController
         return $this->render('intervention/show.html.twig', [
             'intervention' => $intervention,
         ]);
+    }
+
+    #[Route('/interventions/{id}/cloture', name: 'interventions_cloturer', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsCsrfTokenValid('cloturer')]
+    #[IsGranted('INTERVENTION_CLOTURER', subject: 'intervention')]
+    public function cloturer(Intervention $intervention, ClotureIntervention $cloture): Response
+    {
+        $cloture->cloturer($intervention);
+
+        return $this->redirectToRoute('interventions_show', ['id' => $intervention->getId()]);
     }
 }
