@@ -49,4 +49,32 @@ class PieceRepository extends ServiceEntityRepository
                 ->getQuery()
                 ->getSingleScalarResult();
         }
+
+        /**
+     * Toutes les pièces avec leurs interventions, en une requête.
+     *
+     * @return Piece[]
+     */
+    public function findAvecInterventions(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->leftJoin('p.interventions', 'i')->addSelect('i')
+            ->orderBy('p.nom', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Une pièce avec ses interventions et leurs machines, en une requête.
+     */
+    public function findUneAvecInterventionsEtMachines(int $id): ?Piece
+    {
+        return $this->createQueryBuilder('p')
+            ->leftJoin('p.interventions', 'i')->addSelect('i')
+            ->leftJoin('i.machine', 'm')->addSelect('m')
+            ->andWhere('p.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
